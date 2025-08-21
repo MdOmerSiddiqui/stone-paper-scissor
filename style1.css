@@ -1,0 +1,150 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(to right, #f0f4ff, #e0f7fa);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== HEADER ===== */
+.heading {
+    height: 60px;
+    width: 100%;
+    background-color: crimson;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: colorChange 6s infinite alternate;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+@keyframes colorChange {
+    0% { background-color: crimson; }
+    50% { background-color: darkorange; }
+    100% { background-color: darkviolet; }
+}
+
+/* ===== CHOICES CONTAINER ===== */
+.choices {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 6rem;
+}
+
+.choice {
+    height: 165px;
+    width: 165px;
+    transition: transform 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.choice:hover {
+    transform: scale(1.1);
+}
+
+/* ===== IMAGE STYLING ===== */
+img {
+    border-radius: 50%;
+    height: 150px;
+    width: 150px;
+    object-fit: cover;
+    padding: 0.5rem;
+    transition: all 0.4s ease;
+}
+
+img:hover {
+    background-color: black;
+    box-shadow: 0 0 20px cyan, 0 0 40px cyan;
+    transform: rotateY(180deg);
+}
+
+/* ===== SCORE SECTION ===== */
+.score-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5rem;
+    margin-top: 4rem;
+}
+
+.score {
+    text-align: center;
+}
+
+#user-score,
+#comp-score {
+    font-size: 4rem;
+    color: #333;
+    transition: all 0.2s ease-in-out;
+}
+
+.score p:last-child {
+    font-size: 1.5rem;
+    color: #666;
+}
+
+/* Score animation (add/remove class via JS) */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+.highlight {
+    animation: shake 0.3s;
+    color: crimson !important;
+}
+
+/* ===== MESSAGE BOX ===== */
+.msg-container {
+    margin-top: 4rem;
+}
+
+#msg {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    color: black;
+    font-weight: bold;
+    padding: 1rem 2rem;
+    border-radius: 1rem;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* Add this at the bottom of your existing style.css */
+
+.reset-container {
+    margin-top: 2rem;
+}
+
+#reset-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+#reset-btn:hover {
+    background-color: #0056b3;
+}
+
